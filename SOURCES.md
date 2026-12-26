@@ -13,7 +13,7 @@
 - 時長約5.5–6小時（夢迴探案館 https://tranceland.com.tw/script/%E4%BA%8C%E6%B5%81%E8%B2%A8%E8%89%B22%EF%BC%8D%E9%9D%92%E8%8A%B1/）
 
 ## 出逃連體村
-- 封面：https://isekaigamehouz.my/wp-content/uploads/2026/07/%E5%87%BA%E9%80%83%E8%BF%9E%E4%BD%93%E6%9D%91%E7%9B%92%E5%AD%90-854x1024.png（來源頁 https://isekaigamehouz.my/product/chu-tao-lian-ti-cun/）
+- 封面：https://relaxstory.github.io/_astro/chutao-lianticun.Czv-dYCR_Z1HyqGa.jpg（平面原版海報，來源頁 https://relaxstory.github.io/scripts/ ；舊 3D 盒圖已棄用）
 - 角色本封面：公開渠道搵唔到，用角色名牌標待補
 - 評分：待補（公開渠道搵唔到千島/謎圈分）
 - 時長約5.5小時、難度四星為奶綠提供數字（公開店家有寫5.5小時/三星，難度以奶綠為準）
@@ -29,3 +29,7 @@
 ## 殃
 - 封面：https://80larpnew-1251545914.cos.ap-guangzhou.myqcloud.com/2026/09/1790562266-db702b4f22c70a7-300x400.jpg（來源 https://www.80larp.com）
 - 角色本封面/評分/時長/難度：公開渠道搵唔到可靠資料，標待補（網上復盤站寫6–7小時/進階，未核實故不用）
+
+## 版面規格（2026-12-26）
+- 跟專區客人展示頁：深青黑底、封面左圓角、評分綠藥丸、四格統計、亮點卡、角色兩欄格、適合邊個、IG DM 綠掣。
+- 野史封面 2026-12-26 再搜（公開網絡/圖片搜尋）仍搵唔到可核實原版，用名牌標待補。

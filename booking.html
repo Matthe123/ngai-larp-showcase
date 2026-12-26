@@ -94,7 +94,7 @@ nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bot
 .bigphone{font-size:26px;font-weight:900;letter-spacing:2px;color:#2dd4bf}
 .sheet .btns{display:flex;gap:10px;margin-top:18px}
 .sheet .btns button{flex:1;border-radius:999px;padding:14px;font-size:16px;font-weight:900;cursor:pointer}
-#cfGo{background:#2dd4bf;color:#06231f;border:0}
+#cfGo{background:#2dd4bf;color:#06231f;border:0}#cfGo:disabled{opacity:.45;cursor:not-allowed}.checkline{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;line-height:1.5}.checkline input{width:20px;height:20px;flex:none;margin-top:1px}
 #cfBack{background:none;color:#fff;border:1px solid rgba(255,255,255,.3)}
 </style></head><body><div class="wrap"><main style="padding-top:32px">
 <p class="kicker" style="color:#2dd4bf">劇本殺・主持 Ngai</p><h1 style="font-size:30px">📝 約本報名</h1>
@@ -119,7 +119,8 @@ nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bot
 <div class="modal" id="cf" role="dialog" aria-modal="true" aria-labelledby="cfT"><div class="sheet">
 <h2 id="cfT">確認報名資料</h2><p class="hint">Check 一 check 有冇填錯，特別係電話號碼。</p>
 <div id="cfBody"></div>
-<div class="btns"><button type="button" id="cfBack">返去修改</button><button type="button" id="cfGo">確認提交</button></div>
+<label class="checkline"><input type="checkbox" id="cfCheck"><span>我已核對，電話號碼正確</span></label>
+<div class="btns"><button type="button" id="cfBack">返去修改</button><button type="button" id="cfGo" disabled>確認提交</button></div>
 </div></div>
 <script>
 // 專區入口好咗之後填呢度（POST JSON）；亦可用 ?endpoint= 覆寫測試
@@ -172,26 +173,27 @@ $('bk').onsubmit=e=>{e.preventDefault();const msg=$('msg');msg.className='msg';
  if(pending.earliestStart)adv.push('最早 '+pending.earliestStart);
  if(chosenMonths.length)adv.push(chosenMonths.map(m=>parseInt(m.slice(5))+'月').join('、'));
  const rows=[['劇本',script.emoji+' 《'+esc(script.name)+'》'],['暱稱',esc(nick)],
-  ['電話','<span class="bigphone">'+esc(phone)+'</span>'],['性別',esc(gender)],
+  ['電話','<span class="bigphone">'+esc(phone.slice(0,4)+' '+phone.slice(4))+'</span>'],['性別',esc(gender)],
   ['同行人',comps.length?comps.map(c=>esc(c.nickname)+'（'+esc(c.gender)+'）').join('、'):'冇'],
   ['留言',pending.message?esc(pending.message):'冇'],
   ['進階',adv.length?esc(adv.join('；')):'冇填']];
  $('cfBody').innerHTML=rows.map(r=>'<div class="row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('');
- $('cf').classList.add('open')};
+ $('cfCheck').checked=false;$('cfGo').disabled=true;$('cf').classList.add('open')};
+$('cfCheck').onchange=e=>{$('cfGo').disabled=!e.target.checked};
 $('cfBack').onclick=()=>$('cf').classList.remove('open');
 $('cf').onclick=e=>{if(e.target.id==='cf')$('cf').classList.remove('open')};
 let submitting=false;
 $('cfGo').onclick=async()=>{if(!pending||submitting)return;$('cf').classList.remove('open');
- const msg=$('msg'),payload=pending;pending=null;
+ const msg=$('msg'),payload=pending;payload.elapsedMs=Date.now()-formStartedAt;pending=null;
  const endpoint=qs.get('endpoint')||window.BOOKING_ENDPOINT;
  submitting=true;$('go').disabled=true;$('go').textContent='提交緊…';
  try{
-  if(payload.website||Date.now()-formStartedAt<2500)throw new Error('too-fast');
+  if(payload.website||payload.elapsedMs<3000)throw new Error('too-fast');
   if(!endpoint)throw new Error('no-endpoint');
   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   let data=null;try{data=await r.json()}catch(e){}
   if(!r.ok||(data&&data.ok===false))throw new Error('http '+r.status);
-  msg.className='msg ok';msg.innerHTML='✅ 報名成功！《'+esc(script.name)+'》已收到，夠人組團我會 WhatsApp 你。<br>如果發現電話填錯，請即刻 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持 Ngai</a> 更正。';
+  msg.className='msg ok';msg.innerHTML='✅ 報名成功！《'+esc(script.name)+'》已收到，夠人組團我會 WhatsApp 你。<br>你提交嘅電話：<b>'+esc(payload.phone.slice(0,4)+' '+payload.phone.slice(4))+'</b><br>如果發現電話填錯，請即刻 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持 Ngai</a> 更正。';
  }catch(err){
   msg.className='msg err';msg.innerHTML='⚠️ 提交唔到，資料未有送出，亦唔會留喺呢部機。麻煩 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持 Ngai</a> 講聲你想玩《'+esc(script.name)+'》，唔好意思！'}
  submitting=false;$('go').disabled=false;$('go').textContent='提交報名';msg.scrollIntoView({behavior:'smooth'})};

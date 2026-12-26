@@ -83,6 +83,19 @@ nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bot
 .msg.ok{display:block;background:rgba(45,212,191,.14);border:1px solid #2dd4bf}
 .msg.err{display:block;background:rgba(248,113,113,.12);border:1px solid #f87171}
 .req{color:#f87171}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.sheet{background:#131d22;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;width:100%;max-width:480px;max-height:88vh;overflow:auto}
+.sheet h2{font-size:20px;margin:0 0 4px}
+.sheet .hint{font-size:13.5px;color:rgba(255,255,255,.6);margin:0 0 14px}
+.row{display:flex;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);font-size:15px}
+.row .k{flex:none;width:76px;color:rgba(255,255,255,.55);font-weight:700}
+.row .v{flex:1;word-break:break-word}
+.bigphone{font-size:26px;font-weight:900;letter-spacing:2px;color:#2dd4bf}
+.sheet .btns{display:flex;gap:10px;margin-top:18px}
+.sheet .btns button{flex:1;border-radius:999px;padding:14px;font-size:16px;font-weight:900;cursor:pointer}
+#cfGo{background:#2dd4bf;color:#06231f;border:0}
+#cfBack{background:none;color:#fff;border:1px solid rgba(255,255,255,.3)}
 </style></head><body><div class="wrap"><main style="padding-top:32px">
 <p class="kicker" style="color:#2dd4bf">劇本殺・主持 Ngai</p><h1 style="font-size:30px">📝 約本報名</h1>
 <p style="color:rgba(255,255,255,.72);font-size:15px">填低資料，我會幫你組團。帶埋 friend 一齊嚟嘅會成組一齊安排，唔會拆散。</p>
@@ -102,6 +115,11 @@ nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bot
 <button class="submit" type="submit" id="go">提交報名</button><p style="font-size:12px;color:rgba(255,255,255,.55);text-align:center;margin-top:10px;line-height:1.6">你填嘅資料只係用嚟報名組團，絕對唔會保留記錄或者用作其他用途。</p>
 <div class="msg" id="msg" role="status"></div>
 </form></main></div>
+<div class="modal" id="cf" role="dialog" aria-modal="true" aria-labelledby="cfT"><div class="sheet">
+<h2 id="cfT">確認報名資料</h2><p class="hint">Check 一 check 有冇填錯，特別係電話號碼。</p>
+<div id="cfBody"></div>
+<div class="btns"><button type="button" id="cfBack">返去修改</button><button type="button" id="cfGo">確認提交</button></div>
+</div></div>
 <script>
 // 專區入口好咗之後填呢度（POST JSON）；亦可用 ?endpoint= 覆寫測試
 window.BOOKING_ENDPOINT = window.BOOKING_ENDPOINT || '';
@@ -133,22 +151,38 @@ function addComp(){const row=document.createElement('div');row.className='comp';
  row.querySelector('.del').onclick=()=>row.remove();$('comps').appendChild(row)}
 $('addcomp').onclick=addComp;timing();
 const picked=id=>[...$(id).querySelectorAll('button.on')].map(b=>b.dataset.v);
-$('bk').onsubmit=async e=>{e.preventDefault();const msg=$('msg');msg.className='msg';
+let pending=null;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+$('bk').onsubmit=e=>{e.preventDefault();const msg=$('msg');msg.className='msg';
  const nick=$('nick').value.trim(),phone=$('phone').value.trim();
  const comps=[...document.querySelectorAll('.comp')].map(r=>({nickname:r.querySelector('.cn').value.trim(),gender:r.dataset.g||''})).filter(c=>c.nickname||c.gender);
  const bad=!nick?'請填暱稱':!phone?'請填電話號碼':!/^\d{8}$/.test(phone)?'電話號碼要填啱8個數字':!gender?'請揀性別':comps.some(c=>!c.nickname||!c.gender)?'同行人要填暱稱同性別':'';
  if(bad){msg.className='msg err';msg.textContent='⚠️ '+bad;msg.scrollIntoView({behavior:'smooth'});return}
- const payload={script:script.slug,scriptName:script.name,nickname:nick,phone,gender,companions:comps,message:$('note').value.trim(),
+ pending={script:script.slug,scriptName:script.name,nickname:nick,phone,gender,companions:comps,message:$('note').value.trim(),
   advanced:{days:picked('days'),earliest:earliest?fmt(parseFloat(earliest)):'',months:picked('months')},
   latestStart:fmt(23-script.min),submittedAt:new Date().toISOString()};
+ const adv=[];if(pending.advanced.days.length)adv.push(pending.advanced.days.join('、'));
+ if(pending.advanced.earliest)adv.push('最早 '+pending.advanced.earliest);
+ if(pending.advanced.months.length)adv.push(pending.advanced.months.map(m=>parseInt(m.slice(5))+'月').join('、'));
+ const rows=[['劇本',script.emoji+' 《'+esc(script.name)+'》'],['暱稱',esc(nick)],
+  ['電話','<span class="bigphone">'+esc(phone)+'</span>'],['性別',esc(gender)],
+  ['同行人',comps.length?comps.map(c=>esc(c.nickname)+'（'+esc(c.gender)+'）').join('、'):'冇'],
+  ['留言',pending.message?esc(pending.message):'冇'],
+  ['進階',adv.length?esc(adv.join('；')):'冇填']];
+ $('cfBody').innerHTML=rows.map(r=>'<div class="row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('');
+ $('cf').classList.add('open')};
+$('cfBack').onclick=()=>$('cf').classList.remove('open');
+$('cf').onclick=e=>{if(e.target.id==='cf')$('cf').classList.remove('open')};
+$('cfGo').onclick=async()=>{if(!pending)return;$('cf').classList.remove('open');
+ const msg=$('msg'),payload=pending;pending=null;
  const endpoint=qs.get('endpoint')||window.BOOKING_ENDPOINT;
  $('go').disabled=true;$('go').textContent='提交緊…';
  try{if(!endpoint)throw new Error('no-endpoint');
   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   if(!r.ok)throw new Error('http '+r.status);
-  msg.className='msg ok';msg.innerHTML=`✅ 報名成功！《${script.name}》已收到，夠人組團我會 WhatsApp 你。`;
+  msg.className='msg ok';msg.innerHTML='✅ 報名成功！《'+esc(script.name)+'》已收到，夠人組團我會 WhatsApp 你。';
  }catch(err){localStorage.setItem('ngai-booking-pending',JSON.stringify(payload));
-  msg.className='msg err';msg.innerHTML='⚠️ 提交唔到（報名入口未接通），你嘅資料已暫存喺呢部機。麻煩 IG DM 主持 Ngai 講聲你想玩《'+script.name+'》，唔好意思！'}
+  msg.className='msg err';msg.innerHTML='⚠️ 提交唔到（報名入口未接通），你嘅資料已暫存喺呢部機。麻煩 IG DM 主持 Ngai 講聲你想玩《'+esc(script.name)+'》，唔好意思！'}
  $('go').disabled=false;$('go').textContent='提交報名';msg.scrollIntoView({behavior:'smooth'})};
 </script>
 <nav class="tabs"><a href="index.html"><span class="ic">✨</span>發現</a><a href="index.html#show"><span class="ic">👁</span>展示</a><a href="want.html"><span class="ic">🔖</span>想玩</a><a href="booking.html" class="on"><span class="ic">📝</span>報名</a><a href="played.html"><span class="ic">✓</span>玩過</a><a href="ranking.html"><span class="ic">🏆</span>排行</a></nav></body></html>

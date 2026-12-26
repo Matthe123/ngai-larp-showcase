@@ -72,7 +72,7 @@ nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bot
 .inp:focus{border-color:#2dd4bf}textarea.inp{min-height:84px;resize:vertical}
 .pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer}
 .pick button.on{background:#2dd4bf;color:#06231f;border-color:#2dd4bf}
-.comp{display:flex;gap:8px;margin-top:10px}.comp .inp{flex:1}.comp .pick{flex:none}.comp .del{background:none;border:0;color:#f87171;font-size:20px;cursor:pointer}
+.comp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.03)}.comp .inp{flex:1;min-width:0}.comp .cp{flex-basis:100%}.comp .pick{flex:none}.comp .del{background:none;border:0;color:#f87171;font-size:20px;cursor:pointer}
 .addbtn{margin-top:12px;background:none;border:1px dashed rgba(255,255,255,.35);color:#2dd4bf;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer}
 .adv{margin-top:26px;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px;background:rgba(255,255,255,.04)}
 .adv summary{font-weight:800;cursor:pointer;list-style:none}.adv summary::-webkit-details-marker{display:none}
@@ -148,9 +148,9 @@ chips($('earliest'),[12,13,14,15,16,17,18,19].map(h=>({v:h,t:fmt(h)})),false,v=>
 const now=new Date(),months=[];for(let i=0;i<6;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);months.push({v:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),t:(d.getMonth()+1)+'月'})}
 chips($('months'),months,false);
 function addComp(){const row=document.createElement('div');row.className='comp';
- row.innerHTML=`<input class="inp cn" maxlength="30" placeholder="同行人暱稱（唔好填全名）"><div class="pick"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></div><button type="button" class="del" aria-label="刪除">✕</button>`;
+ row.innerHTML=`<input class="inp cn" maxlength="30" placeholder="同行人暱稱（唔好填全名）"><div class="pick"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></div><button type="button" class="del" aria-label="刪除">✕</button><input class="inp cp" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{8}" maxlength="8" placeholder="同行人手機號碼（必填，啱啱8個數字）">`;
  row.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{row.querySelectorAll('.pick button').forEach(x=>x.classList.remove('on'));b.classList.add('on');row.dataset.g=b.dataset.v});
- row.querySelector('.del').onclick=()=>row.remove();$('comps').appendChild(row)}
+ row.querySelector('.del').onclick=()=>row.remove();row.querySelector('.cp').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,8)});$('comps').appendChild(row)}
 $('addcomp').onclick=()=>{if(document.querySelectorAll('.comp').length>=5){$('msg').className='msg err';$('msg').textContent='⚠️ 一組最多6個人（你加5位同行人）。';return}addComp()};timing();
 const formStartedAt=Date.now();
 $('phone').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,8)});
@@ -159,14 +159,14 @@ let pending=null;
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 $('bk').onsubmit=e=>{e.preventDefault();const msg=$('msg');msg.className='msg';
  const nick=$('nick').value.trim(),phone=$('phone').value.trim();
- const comps=[...document.querySelectorAll('.comp')].map(r=>({nickname:r.querySelector('.cn').value.trim(),gender:r.dataset.g||''})).filter(c=>c.nickname||c.gender);
- const bad=!nick?'請填暱稱':!phone?'請填電話號碼':!/^\d{8}$/.test(phone)?'電話號碼要填啱8個數字':!gender?'請揀性別':comps.some(c=>!c.nickname||!c.gender)?'同行人要填暱稱同性別':'';
+ const comps=[...document.querySelectorAll('.comp')].map(r=>({nickname:r.querySelector('.cn').value.trim(),gender:r.dataset.g||'',phone:r.querySelector('.cp').value.trim()})).filter(c=>c.nickname||c.gender||c.phone);
+ const bad=!nick?'請填暱稱':!phone?'請填電話號碼':!/^\d{8}$/.test(phone)?'電話號碼要填啱8個數字':!gender?'請揀性別':comps.some(c=>!c.nickname||!c.gender)?'同行人要填暱稱同性別':comps.some(c=>!/^\d{8}$/.test(c.phone))?'每位同行人都要填啱8個數字手機號碼':new Set([phone,...comps.map(c=>c.phone)]).size!==comps.length+1?'同一組入面唔可以重複電話號碼':'';
  if(bad){msg.className='msg err';msg.textContent='⚠️ '+bad;msg.scrollIntoView({behavior:'smooth'});return}
  const titleBySlug={'huan-fang-guan':'幻方館','qing-hua':'二流貨色Ⅱ青花','lian-ti-cun':'出逃連體村','ye-shi':'野史埋骨謎案','li-li':'莉莉','yang':'殃'};
  const dayNo={'星期一':1,'星期二':2,'星期三':3,'星期四':4,'星期五':5,'星期六':6};
  const chosenDays=picked('days'),chosenMonths=picked('months');
  pending={scriptTitle:titleBySlug[script.slug],nickname:nick,phone,gender:gender==='男'?'male':'female',
-  companions:comps.map(c=>({name:c.nickname,gender:c.gender==='男'?'male':'female'})),
+  companions:comps.map(c=>({name:c.nickname,gender:c.gender==='男'?'male':'female',phone:c.phone})),
   message:$('note').value.trim(),weekdays:chosenDays.map(d=>dayNo[d]),
   earliestStart:earliest?fmt(parseFloat(earliest)):'',preferredMonth:chosenMonths[0]||'',website:$('website').value};
  const adv=[];if(chosenDays.length)adv.push(chosenDays.join('、'));
@@ -174,7 +174,7 @@ $('bk').onsubmit=e=>{e.preventDefault();const msg=$('msg');msg.className='msg';
  if(chosenMonths.length)adv.push(chosenMonths.map(m=>parseInt(m.slice(5))+'月').join('、'));
  const rows=[['劇本',script.emoji+' 《'+esc(script.name)+'》'],['暱稱',esc(nick)],
   ['電話','<span class="bigphone">'+esc(phone.slice(0,4)+' '+phone.slice(4))+'</span>'],['性別',esc(gender)],
-  ['同行人',comps.length?comps.map(c=>esc(c.nickname)+'（'+esc(c.gender)+'）').join('、'):'冇'],
+  ['同行人',comps.length?comps.map(c=>esc(c.nickname)+'（'+esc(c.gender)+'，'+esc(c.phone.slice(0,4)+' '+c.phone.slice(4))+'）').join('、'):'冇'],
   ['留言',pending.message?esc(pending.message):'冇'],
   ['進階',adv.length?esc(adv.join('；')):'冇填']];
  $('cfBody').innerHTML=rows.map(r=>'<div class="row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('');

@@ -90,7 +90,7 @@ nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bot
 <div class="fld"><label>想玩邊本 <span class="req">*</span></label><div class="pick" id="scripts"></div></div>
 <div class="note" id="timing"></div>
 <div class="fld"><label for="nick">暱稱 <span class="req">*</span></label><input class="inp" id="nick" autocomplete="nickname" placeholder="點稱呼你（唔好填全名，保障私隱）"></div>
-<div class="fld"><label for="phone">電話號碼 <span class="req">*</span></label><input class="inp" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp 電話"></div>
+<div class="fld"><label for="phone">電話號碼 <span class="req">*</span></label><input class="inp" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp 電話（8個數字）" maxlength="8"></div>
 <div class="fld"><label>性別 <span class="req">*</span></label><div class="pick" id="gender"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></div></div>
 <div class="fld"><label>有冇人一齊玩？（選填）</label><div id="comps"></div><button type="button" class="addbtn" id="addcomp">＋ 加一位同行人</button></div>
 <div class="fld"><label for="note">有冇咩想同我講？（選填）</label><textarea class="inp" id="note" placeholder="例如：新手、想玩邊個角色…"></textarea></div>
@@ -136,7 +136,7 @@ const picked=id=>[...$(id).querySelectorAll('button.on')].map(b=>b.dataset.v);
 $('bk').onsubmit=async e=>{e.preventDefault();const msg=$('msg');msg.className='msg';
  const nick=$('nick').value.trim(),phone=$('phone').value.trim();
  const comps=[...document.querySelectorAll('.comp')].map(r=>({nickname:r.querySelector('.cn').value.trim(),gender:r.dataset.g||''})).filter(c=>c.nickname||c.gender);
- const bad=!nick?'請填暱稱':!phone?'請填電話號碼':!/^[+\d][\d\s-]{7,}$/.test(phone)?'電話號碼格式唔啱':!gender?'請揀性別':comps.some(c=>!c.nickname||!c.gender)?'同行人要填暱稱同性別':'';
+ const bad=!nick?'請填暱稱':!phone?'請填電話號碼':!/^\d{8}$/.test(phone)?'電話號碼要填啱8個數字':!gender?'請揀性別':comps.some(c=>!c.nickname||!c.gender)?'同行人要填暱稱同性別':'';
  if(bad){msg.className='msg err';msg.textContent='⚠️ '+bad;msg.scrollIntoView({behavior:'smooth'});return}
  const payload={script:script.slug,scriptName:script.name,nickname:nick,phone,gender,companions:comps,message:$('note').value.trim(),
   advanced:{days:picked('days'),earliest:earliest?fmt(parseFloat(earliest)):'',months:picked('months')},

@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>想玩｜劇本殺・主持 Ngai</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b1114;color:#fff;font-family:-apple-system,'PingFang HK','Microsoft JhengHei',sans-serif}
+.wrap{max-width:672px;margin:0 auto;padding-bottom:96px}
+header{position:relative;overflow:hidden;padding:24px 20px 28px}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:.45;filter:blur(24px) saturate(1.5);transform:scale(1.1)}
+.shade{position:absolute;inset:0}
+.rel{position:relative}
+.back{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.35);color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;margin-bottom:16px;backdrop-filter:blur(8px)}
+.hero{display:flex;align-items:flex-end;gap:16px}
+.poster{width:128px;flex:none;border-radius:16px;box-shadow:0 20px 44px rgba(0,0,0,.55);outline:1px solid rgba(255,255,255,.25)}
+@media(min-width:640px){.poster{width:160px}h1{font-size:36px!important}}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.22em;margin:0}
+h1{font-family:Georgia,'Songti TC',serif;font-size:27px;line-height:1.2;margin:6px 0 0}
+.tagline{margin:6px 0 0;font-size:15px;line-height:1.45;color:rgba(255,255,255,.85)}
+.score{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800;margin-top:12px}
+.src{display:block;font-size:12px;color:rgba(255,255,255,.6);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0 0;text-align:center}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px 4px;backdrop-filter:blur(8px)}
+.stat dt{font-size:11px;font-weight:700;color:rgba(255,255,255,.6);margin:0}
+.stat dd{margin:2px 0 0;font-size:15px;font-weight:800;line-height:1.25}
+.stars{color:#fbbf24;letter-spacing:1px;font-size:14px}.stars .off{color:transparent;-webkit-text-stroke:1px #fbbf24}
+.genres{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0 0}
+.genres li{border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.2);color:#e6fff9}
+main{padding:0 20px}
+.quote{font-family:Georgia,'Songti TC',serif;text-align:center;font-size:17px;font-style:italic;line-height:1.7;color:rgba(255,255,255,.75);margin:8px 0 0}
+.intro p{margin:16px 0 0;font-size:16px;line-height:1.85;color:rgba(255,255,255,.92)}
+section{margin-top:40px}h2{font-family:Georgia,'Songti TC',serif;font-size:22px;margin:0}
+.sub{font-size:14px;color:rgba(255,255,255,.65);margin:6px 0 0}
+.case{display:flex;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;margin-top:10px}
+.num{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:16px;font-weight:700}
+.case h3,.fun h3{margin:0;font-size:16px;font-weight:800}
+.case p,.fun p{margin:2px 0 0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.75)}
+.fungrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+@media(min-width:640px){.fungrid{grid-template-columns:1fr 1fr}.chars{grid-template-columns:repeat(3,1fr)!important}}
+.fun{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;padding:0;margin:16px 0 0}
+.char{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
+.char img{width:100%;aspect-ratio:640/906;object-fit:cover;display:block}
+.plate{position:relative;aspect-ratio:640/906;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px}
+.plate .pend{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.45);border-radius:6px;padding:2px 6px;font-size:10px;font-weight:700;color:rgba(255,255,255,.7)}
+.plate .ptag{font-size:11px;font-weight:700;letter-spacing:.3em}
+.plate .pname{font-family:Georgia,'Songti TC',serif;font-size:24px;font-weight:700;line-height:1.2}
+.plate .line{width:40px;height:1px;background:rgba(255,255,255,.25)}
+.plate .ptitle{font-size:11px;letter-spacing:.35em;color:rgba(255,255,255,.5)}
+.char .body{padding:12px}.char .name{font-size:15px;font-weight:800}.char .ctag{font-size:12px;font-weight:700;color:rgba(255,255,255,.55);margin-left:6px}
+.char .desc{font-size:13px;line-height:1.65;color:rgba(255,255,255,.72);margin-top:4px}
+.fit{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:14px 0 0}
+.fit li{display:inline-flex;gap:4px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.notfor{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.68);margin-top:14px}
+footer{margin-top:48px;border-top:1px solid rgba(255,255,255,.1);padding:28px 0 40px;text-align:center}
+footer .ft{font-family:Georgia,'Songti TC',serif;font-size:19px;font-weight:700}
+footer p{font-size:14px;color:rgba(255,255,255,.68)}
+.dm{display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:800;color:#06231f;text-decoration:none;margin-top:16px}
+.foot{font-size:12px;color:rgba(255,255,255,.45);margin-top:20px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(11,17,20,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1);display:flex;z-index:50}
+nav.tabs a{flex:1;text-align:center;padding:10px 0 14px;color:rgba(255,255,255,.65);text-decoration:none;font-size:12px;font-weight:700}
+nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bottom:2px}
+.listcard{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:14px;margin-top:12px;color:#fff;text-decoration:none}
+.listcard img{width:64px;border-radius:12px;outline:1px solid rgba(255,255,255,.2)}
+.rank{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;margin-top:10px}
+.rank .no{font-family:Georgia,serif;font-size:20px;font-weight:700;color:#2dd4bf;width:30px;text-align:center;flex:none}
+.rank .rt{font-weight:800}.rank .rm{font-size:13px;color:rgba(255,255,255,.65)}
+.rank .rr{margin-left:auto;color:#fbbf24;font-weight:800;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips button{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.chips button.on{background:#2dd4bf;color:#06231f}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;margin-top:10px;font-size:15px;cursor:pointer}
+.bar{height:8px;background:rgba(255,255,255,.1);border-radius:99px;margin-top:6px}.bar i{display:block;height:100%;background:#2dd4bf;border-radius:99px}
+</style><style>
+.fld{margin-top:18px}.fld label{display:block;font-weight:800;margin-bottom:8px}
+.inp{width:100%;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 16px;color:#fff;font-size:16px;outline:none}
+.inp:focus{border-color:#2dd4bf}textarea.inp{min-height:84px;resize:vertical}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer}
+.pick button.on{background:#2dd4bf;color:#06231f;border-color:#2dd4bf}
+.comp{display:flex;gap:8px;margin-top:10px}.comp .inp{flex:1}.comp .pick{flex:none}.comp .del{background:none;border:0;color:#f87171;font-size:20px;cursor:pointer}
+.addbtn{margin-top:12px;background:none;border:1px dashed rgba(255,255,255,.35);color:#2dd4bf;border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer}
+.adv{margin-top:26px;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px;background:rgba(255,255,255,.04)}
+.adv summary{font-weight:800;cursor:pointer;list-style:none}.adv summary::-webkit-details-marker{display:none}
+.note{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.35);border-radius:14px;padding:12px 16px;margin-top:16px;font-size:14.5px;line-height:1.7}
+.submit{width:100%;margin-top:26px;background:#2dd4bf;color:#06231f;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:900;cursor:pointer}
+.submit:disabled{opacity:.5}
+.msg{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;line-height:1.7;font-size:15px}
+.msg.ok{display:block;background:rgba(45,212,191,.14);border:1px solid #2dd4bf}
+.msg.err{display:block;background:rgba(248,113,113,.12);border:1px solid #f87171}
+.req{color:#f87171}
+</style></head><body><div class="wrap"><main style="padding-top:32px">
+<p class="kicker" style="color:#2dd4bf">劇本殺・主持 Ngai</p><h1 style="font-size:30px">📝 約本報名</h1>
+<p style="color:rgba(255,255,255,.72);font-size:15px">填低資料，我會幫你組團。帶埋 friend 一齊嚟嘅會成組一齊安排，唔會拆散。</p>
+<form id="bk" novalidate>
+<div class="fld"><label>想玩邊本 <span class="req">*</span></label><div class="pick" id="scripts"></div></div>
+<div class="note" id="timing"></div>
+<div class="fld"><label for="nick">暱稱 <span class="req">*</span></label><input class="inp" id="nick" autocomplete="nickname" placeholder="點稱呼你（唔好填全名，保障私隱）"></div>
+<div class="fld"><label for="phone">電話號碼 <span class="req">*</span></label><input class="inp" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp 電話"></div>
+<div class="fld"><label>性別 <span class="req">*</span></label><div class="pick" id="gender"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></div></div>
+<div class="fld"><label>有冇人一齊玩？（選填）</label><div id="comps"></div><button type="button" class="addbtn" id="addcomp">＋ 加一位同行人</button></div>
+<div class="fld"><label for="note">有冇咩想同我講？（選填）</label><textarea class="inp" id="note" placeholder="例如：新手、想玩邊個角色…"></textarea></div>
+<details class="adv" id="adv"><summary>⚙️ 進階項目（選填，撳開填）▾</summary>
+<div class="fld"><label>星期邊幾日得？</label><div class="pick" id="days"></div></div>
+<div class="fld"><label>下晝最早幾點得？</label><div class="pick" id="earliest"></div></div>
+<div class="fld"><label>想幾月玩？</label><div class="pick" id="months"></div></div>
+<p style="color:rgba(255,255,255,.6);font-size:13.5px">進階資料幫我組團篩選，唔填都交得。</p></details>
+<button class="submit" type="submit" id="go">提交報名</button><p style="font-size:12px;color:rgba(255,255,255,.55);text-align:center;margin-top:10px;line-height:1.6">你填嘅資料只係用嚟報名組團，絕對唔會保留記錄或者用作其他用途。</p>
+<div class="msg" id="msg" role="status"></div>
+</form></main></div>
+<script>
+// 專區入口好咗之後填呢度（POST JSON）；亦可用 ?endpoint= 覆寫測試
+window.BOOKING_ENDPOINT = window.BOOKING_ENDPOINT || '';
+const S=[
+ {slug:'huan-fang-guan',name:'幻方館謀殺奇境',emoji:'🏛️',min:5,label:'約5小時'},
+ {slug:'qing-hua',name:'二流貨色Ⅱ青花',emoji:'💙',min:6,label:'約6–6.5小時'},
+ {slug:'lian-ti-cun',name:'出逃連體村',emoji:'👥',min:5.5,label:'約5.5小時'},
+ {slug:'ye-shi',name:'野史埋骨謎案',emoji:'🏮',min:5,label:'約5–6小時'},
+ {slug:'li-li',name:'莉莉',emoji:'🌸',min:5,label:'約5小時'},
+ {slug:'yang',name:'殃',emoji:'🕯️',min:4.5,label:'約4.5–6小時'}];
+const qs=new URLSearchParams(location.search);
+let script=S.find(s=>s.slug===qs.get('script'))||S[0], gender='', earliest='';
+const $=id=>document.getElementById(id);
+function fmt(h){const H=Math.floor(h),M=Math.round((h-H)*60);return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')}
+function timing(){const latest=23-script.min;let rec=earliest?Math.max(parseFloat(earliest),12):12;
+ $('timing').innerHTML=`🕐 《${script.name}》${script.label}，最夜 <b>23:00</b> 完，所以最遲 <b>${fmt(latest)}</b> 開本。`+(earliest&&parseFloat(earliest)>latest?`<br>⚠️ 你揀嘅最早時間 ${fmt(parseFloat(earliest))} 遲過最遲開本時間，嗰日會唔夠時間玩晒，建議揀早啲。`:`<br>建議開本時間：<b>${fmt(rec)}</b>（越早越好）`)}
+function chips(el,items,multi,on){el.innerHTML=items.map(i=>`<button type="button" data-v="${i.v}">${i.t}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(multi)b.classList.toggle('on');else{el.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}on&&on(b.dataset.v)})}
+chips($('scripts'),S.map(s=>({v:s.slug,t:s.emoji+' '+s.name})),false,v=>{script=S.find(s=>s.slug===v);timing()});
+[...$('scripts').children][S.indexOf(script)].classList.add('on');
+chips($('gender'),[{v:'男',t:'男'},{v:'女',t:'女'}],false,v=>gender=v);
+chips($('days'),['一','二','三','四','五','六'].map(d=>({v:'星期'+d,t:'星期'+d})),true);
+chips($('earliest'),[12,13,14,15,16,17,18,19].map(h=>({v:h,t:fmt(h)})),false,v=>{earliest=v;timing()});
+const now=new Date(),months=[];for(let i=0;i<6;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);months.push({v:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),t:(d.getMonth()+1)+'月'})}
+chips($('months'),months,true);
+function addComp(){const row=document.createElement('div');row.className='comp';
+ row.innerHTML=`<input class="inp cn" placeholder="同行人暱稱（唔好填全名）"><div class="pick"><button type="button" data-v="男">男</button><button type="button" data-v="女">女</button></div><button type="button" class="del" aria-label="刪除">✕</button>`;
+ row.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{row.querySelectorAll('.pick button').forEach(x=>x.classList.remove('on'));b.classList.add('on');row.dataset.g=b.dataset.v});
+ row.querySelector('.del').onclick=()=>row.remove();$('comps').appendChild(row)}
+$('addcomp').onclick=addComp;timing();
+const picked=id=>[...$(id).querySelectorAll('button.on')].map(b=>b.dataset.v);
+$('bk').onsubmit=async e=>{e.preventDefault();const msg=$('msg');msg.className='msg';
+ const nick=$('nick').value.trim(),phone=$('phone').value.trim();
+ const comps=[...document.querySelectorAll('.comp')].map(r=>({nickname:r.querySelector('.cn').value.trim(),gender:r.dataset.g||''})).filter(c=>c.nickname||c.gender);
+ const bad=!nick?'請填暱稱':!phone?'請填電話號碼':!/^[+\d][\d\s-]{7,}$/.test(phone)?'電話號碼格式唔啱':!gender?'請揀性別':comps.some(c=>!c.nickname||!c.gender)?'同行人要填暱稱同性別':'';
+ if(bad){msg.className='msg err';msg.textContent='⚠️ '+bad;msg.scrollIntoView({behavior:'smooth'});return}
+ const payload={script:script.slug,scriptName:script.name,nickname:nick,phone,gender,companions:comps,message:$('note').value.trim(),
+  advanced:{days:picked('days'),earliest:earliest?fmt(parseFloat(earliest)):'',months:picked('months')},
+  latestStart:fmt(23-script.min),submittedAt:new Date().toISOString()};
+ const endpoint=qs.get('endpoint')||window.BOOKING_ENDPOINT;
+ $('go').disabled=true;$('go').textContent='提交緊…';
+ try{if(!endpoint)throw new Error('no-endpoint');
+  const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!r.ok)throw new Error('http '+r.status);
+  msg.className='msg ok';msg.innerHTML=`✅ 報名成功！《${script.name}》已收到，夠人組團我會 WhatsApp 你。`;
+ }catch(err){localStorage.setItem('ngai-booking-pending',JSON.stringify(payload));
+  msg.className='msg err';msg.innerHTML='⚠️ 提交唔到（報名入口未接通），你嘅資料已暫存喺呢部機。麻煩 IG DM 主持 Ngai 講聲你想玩《'+script.name+'》，唔好意思！'}
+ $('go').disabled=false;$('go').textContent='提交報名';msg.scrollIntoView({behavior:'smooth'})};
+</script>
+<nav class="tabs"><a href="index.html"><span class="ic">✨</span>發現</a><a href="index.html#show"><span class="ic">👁</span>展示</a><a href="want.html"><span class="ic">🔖</span>想玩</a><a href="booking.html" class="on"><span class="ic">📝</span>報名</a><a href="played.html"><span class="ic">✓</span>玩過</a><a href="ranking.html"><span class="ic">🏆</span>排行</a></nav></body></html>

@@ -67,3 +67,5 @@
 - 封面比例修正：角色本容器改 3:4 + object-fit:contain + 深色底 #10181c，清走 18 張 img.plate inline height:100%/cover（青花6、連體村5、殃6、莉莉1）；主封面 .poster 同發現頁 .listcard img 同步 contain，完整封面唔裁切。style.css 同步（現行頁面用內嵌 CSS，style.css 無頁引用）。
 - 順序：Poly 四本（幻方館、青花、連體村、野史）放頂，M Larp 兩本（莉莉、殃）放底；index 發現/展示、want、played、heart-test 已調，booking 同宣傳訊息本來已係此順序，ranking 係評分榜唔改。
 - 野史甲乙丙丁角色封面再搜（2026-12-28，奶綠親述封面係甲乙丙丁）：千島（site:qiandao.com 無收錄）、謎圈、小紅書（site:xiaohongshu.com 無結果）、發行方謎瓜、image-search（甲/乙/丙/丁/戊/己逐個、角色本/封面/白亦青/廉家等十餘組）、一般 web、IG/FB/Threads 全部搵唔到合格原版平面角色封面；《甲乙丙丁》係另一本民國諜戰本，唔係野史。唯一核實原版平面圖係主海報（吾愛劇本殺 https://www.52jubensha.com/juben-tuijian/79027.html ，1213×1703，無甲乙丙丁字樣）。野史頁保留六個待補名牌（2男4女，甲乙丙丁同六人對應未明，唔估性別/真名），等奶綠影實體角色本封面或俾黑探有品/閑魚連結再挖。
+
+- 2026-12-28 野史角色本封面甲、乙、丙、丁、戊、己：奶綠提供千島 app 截圖，已逐張核對代號，只裁走手機 UI 黑邊保留完整封面（連底部品控／發行／作者字行），縮至約480寬嵌入 ye-shi.html。

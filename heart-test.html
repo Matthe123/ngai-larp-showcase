@@ -66,19 +66,19 @@ nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bot
 .chips button.on{background:#2dd4bf;color:#06231f}
 .opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;margin-top:10px;font-size:15px;cursor:pointer}
 .bar{height:8px;background:rgba(255,255,255,.1);border-radius:99px;margin-top:6px}.bar i{display:block;height:100%;background:#2dd4bf;border-radius:99px}
-</style></head><body><div class="wrap"><main style="padding-top:32px"><p class="kicker" style="color:#2dd4bf">Larproom・主持奶綠</p><h1 style="font-size:30px">💗 心測・我適合邊個角色</h1><p style="color:rgba(255,255,255,.72);font-size:15px">答 6 條問題，睇你同六本角色嘅適配度。</p><div id="box"></div></main></div>
+</style></head><body><div class="wrap"><main style="padding-top:32px"><p class="kicker" style="color:#2dd4bf">Larproom・主持奶綠</p><h1 style="font-size:30px">💗 心測・我適合邊個角色</h1><p style="color:rgba(255,255,255,.72);font-size:15px">答 6 條問題，睇你同七本角色嘅適配度。</p><div id="box"></div></main></div>
 <script>
 const Q=[['你最享受邊種感覺？',[['盤通邏輯嗰下爽','huan'],['喊到崩潰嘅後勁','qing'],['真相層層反轉','lian'],['驚到起雞皮','yang']]],
 ['你喺團入面通常係？',[['帶節奏盤邏輯','huan'],['投入演繹對戲','lili'],['冷靜整理線索','lian'],['負責尖叫同笑','yang']]],
-['你鍾意邊種故事？',[['密室建築詭計','huan'],['愛恨交纏','qing'],['家族恩怨古風','yeshi'],['莊園婚禮謀殺','lili']]],
+['你鍾意邊種故事？',[['密室建築詭計','huan'],['愛恨交纏','qing'],['星河治愈宿命','yiwan'],['家族恩怨古風','yeshi'],['莊園婚禮謀殺','lili']]],
 ['你嘅淚點？',[['理性浪漫先最痛','huan'],['訣別書一出就喊','qing'],['百年等待最催淚','lili'],['唔喊，驚先過癮','yang']]],
 ['你想挑戰乜？',[['八重解答','huan'],['四重真相','lian'],['中式恐怖膽量','yang'],['埋骨謎案還原','yeshi']]],
 ['揀一個畫面：',[['幻方奇境','huan'],['青花瓷碎片','qing'],['連體人村莊','lian'],['清朝燭光晚宴','yeshi']]]];
-const R={huan:['幻方館・武藤孝太','行動派推理位，帶節奏盤邏輯，密室矩陣等你拆。','huan-fang-guan.html?v=20261228f'],qing:['青花・自由水','抓唔住嘅自由靈魂，愛要愛到盡，痛要痛到入心。','qing-hua.html?v=20261228f'],lian:['連體村・許一諾','唔信邪嘅外來者，四重真相由你逐層拆。','lian-ti-cun.html?v=20261228f'],yeshi:[,lili:['莉莉・新娘位','莊園婚禮中心，演繹同情感拉滿。','li-li.html?v=20261228f'],yang:['殃・膽大位','越驚越要查，中式恐怖等你挑戰。','yang.html?v=20261228f']};
+const R={huan:['幻方館・武藤孝太','行動派推理位，帶節奏盤邏輯，密室矩陣等你拆。','huan-fang-guan.html?v=20261228g'],qing:['青花・自由水','抓唔住嘅自由靈魂，愛要愛到盡，痛要痛到入心。','qing-hua.html?v=20261228g'],lian:['連體村・許一諾','唔信邪嘅外來者，四重真相由你逐層拆。','lian-ti-cun.html?v=20261228g'],yeshi:['野史・甲','埋骨謎案還原，古風沉浸。','ye-shi.html?v=20261228g'],yiwan:['一万枝瞬息・敬請期待','星河治愈宿命感，試本團準備中，敬請期待。','yi-wan-zhi.html?v=20261228g'],lili:['莉莉・新娘位','莊園婚禮中心，演繹同情感拉滿。','li-li.html?v=20261228g'],yang:['殃・膽大位','越驚越要查，中式恐怖等你挑戰。','yang.html?v=20261228g']};
 let i=0,score={};
 function render(){const box=document.getElementById('box');
 if(i>=Q.length){const top=Object.entries(score).sort((a,b)=>b[1]-a[1]);const w=R[top[0][0]];
 box.innerHTML='<section><h2>你最適合：'+w[0]+'</h2><p class="sub">'+w[1]+'</p>'+top.map(([k,v])=>'<div style="margin-top:14px"><b>'+R[k][0]+'</b> '+(v*100/6).toFixed(0)+'%<div class="bar"><i style="width:'+(v*100/6)+'%"></i></div></div>').join('')+'<p style="margin-top:24px"><a class="dm" style="background:#2dd4bf" href="'+w[2]+'">睇呢本展示</a></p></section>';return}
 box.innerHTML='<section><h2>'+(i+1)+' / 6・'+Q[i][0]+'</h2>'+Q[i][1].map(o=>'<button class="opt" onclick="ans(\''+o[1]+'\')">'+o[0]+'</button>').join('')+'</section>'}
 function ans(k){score[k]=(score[k]||0)+1;i++;render()}render();
-</script><nav class="tabs"><a href="index.html?v=20261228f" class="on"><span class="ic">✨</span>發現</a><a href="want.html?v=20261228f" class=""><span class="ic">🔖</span>想玩</a><a href="booking.html?v=20261228f"><span class="ic">📝</span>報名</a><a href="played.html?v=20261228f" class=""><span class="ic">✓</span>玩過</a><a href="ranking.html?v=20261228f" class=""><span class="ic">🏆</span>排行</a></nav></body></html>
+</script><nav class="tabs"><a href="index.html?v=20261228g" class="on"><span class="ic">✨</span>發現</a><a href="want.html?v=20261228g" class=""><span class="ic">🔖</span>想玩</a><a href="booking.html?v=20261228g"><span class="ic">📝</span>報名</a><a href="played.html?v=20261228g" class=""><span class="ic">✓</span>玩過</a><a href="ranking.html?v=20261228g" class=""><span class="ic">🏆</span>排行</a></nav></body></html>

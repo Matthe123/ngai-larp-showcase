@@ -50,7 +50,7 @@ section{margin-top:40px}h2{font-family:Georgia,'Songti TC',serif;font-size:22px;
 footer{margin-top:48px;border-top:1px solid rgba(255,255,255,.1);padding:28px 0 40px;text-align:center}
 footer .ft{font-family:Georgia,'Songti TC',serif;font-size:19px;font-weight:700}
 footer p{font-size:14px;color:rgba(255,255,255,.68)}
-.dm{display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:800;color:#06231f;text-decoration:none;margin-top:16px}
+.dmrow{display:flex;gap:10px;margin-top:16px}.dmrow .dm{flex:1;justify-content:center;margin-top:0;padding:12px 6px;text-align:center;white-space:nowrap}.dm{display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:800;color:#06231f;text-decoration:none;margin-top:16px}
 .foot{font-size:12px;color:rgba(255,255,255,.45);margin-top:20px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(11,17,20,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1);display:flex;z-index:50}
 nav.tabs a{flex:1;text-align:center;padding:10px 0 14px;color:rgba(255,255,255,.65);text-decoration:none;font-size:12px;font-weight:700}
@@ -99,6 +99,7 @@ nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bot
 </style></head><body><div class="wrap"><main style="padding-top:32px">
 <p class="kicker" style="color:#2dd4bf">Larproom・主持奶綠</p><h1 style="font-size:30px">📝 約本報名</h1>
 <p style="color:rgba(255,255,255,.72);font-size:15px">填低資料，我會幫你組團。帶埋 friend 一齊嚟嘅會成組一齊安排，唔會拆散。</p>
+<div class="note" id="dmonly" style="margin-bottom:6px"><b id="dmonlyT">🌸《莉莉》／🕯️《殃》唔使填表</b><br>想玩呢兩本，IG DM 或者 WhatsApp DM 主持奶綠就得。<div class="dmrow"><a class="dm" style="background:#2dd4bf" href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener">◎ IG DM 奶綠</a><a class="dm" style="background:#25d366" href="https://wa.me/85251104774" target="_blank" rel="noopener">💬 WhatsApp DM</a></div></div>
 <form id="bk" novalidate>
 <div class="fld"><label>想玩邊本 <span class="req">*</span></label><div class="pick" id="scripts"></div></div>
 <div class="note" id="timing"></div>
@@ -130,10 +131,10 @@ const S=[
  {slug:'qing-hua',name:'二流貨色Ⅱ青花',emoji:'💙',min:6,label:'約6–6.5小時'},
  {slug:'lian-ti-cun',name:'出逃連體村',emoji:'👥',min:5.5,label:'約5.5小時'},
  {slug:'ye-shi',name:'野史埋骨謎案',emoji:'🏮',min:5,label:'約5–6小時'},
- {slug:'li-li',name:'莉莉',emoji:'🌸',min:5,label:'約5小時'},
- {slug:'yang',name:'殃',emoji:'🕯️',min:4.5,label:'約4.5–6小時'}];
+];
 const qs=new URLSearchParams(location.search);
 let script=S.find(s=>s.slug===qs.get('script'))||S[0], gender='', earliest='';
+if(qs.get('script')==='li-li'||qs.get('script')==='yang'){document.getElementById('dmonlyT').textContent='想玩《'+(qs.get('script')==='li-li'?'莉莉':'殃')+'》？呢本唔使填表';document.getElementById('dmonly').style.borderColor='#2dd4bf'}
 const $=id=>document.getElementById(id);
 function fmt(h){const H=Math.floor(h),M=Math.round((h-H)*60);return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')}
 function timing(){const latest=23-script.min;let rec=earliest?Math.max(parseFloat(earliest),12):12;
@@ -162,7 +163,7 @@ $('bk').onsubmit=e=>{e.preventDefault();const msg=$('msg');msg.className='msg';
  const comps=[...document.querySelectorAll('.comp')].map(r=>({nickname:r.querySelector('.cn').value.trim(),gender:r.dataset.g||'',phone:r.querySelector('.cp').value.trim()})).filter(c=>c.nickname||c.gender||c.phone);
  const bad=!nick?'請填暱稱':!phone?'請填電話號碼':!/^\d{8}$/.test(phone)?'電話號碼要填啱8個數字':!gender?'請揀性別':comps.some(c=>!c.nickname||!c.gender)?'同行人要填暱稱同性別':comps.some(c=>!/^\d{8}$/.test(c.phone))?'每位同行人都要填啱8個數字手機號碼':new Set([phone,...comps.map(c=>c.phone)]).size!==comps.length+1?'同一組入面唔可以重複電話號碼':'';
  if(bad){msg.className='msg err';msg.textContent='⚠️ '+bad;msg.scrollIntoView({behavior:'smooth'});return}
- const titleBySlug={'huan-fang-guan':'幻方館','qing-hua':'二流貨色Ⅱ青花','lian-ti-cun':'出逃連體村','ye-shi':'野史埋骨謎案','li-li':'莉莉','yang':'殃'};
+ const titleBySlug={'huan-fang-guan':'幻方館','qing-hua':'二流貨色Ⅱ青花','lian-ti-cun':'出逃連體村','ye-shi':'野史埋骨謎案'};
  const dayNo={'星期一':1,'星期二':2,'星期三':3,'星期四':4,'星期五':5,'星期六':6};
  const chosenDays=picked('days'),chosenMonths=picked('months');
  pending={scriptTitle:titleBySlug[script.slug],nickname:nick,phone,gender:gender==='男'?'male':'female',
@@ -193,9 +194,9 @@ $('cfGo').onclick=async()=>{if(!pending||submitting)return;$('cf').classList.rem
   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   let data=null;try{data=await r.json()}catch(e){}
   if(!r.ok||(data&&data.ok===false))throw new Error('http '+r.status);
-  msg.className='msg ok';msg.innerHTML='✅ 報名成功！《'+esc(script.name)+'》已收到，夠人組團我會 WhatsApp 你。<br>你提交嘅電話：<b>'+esc(payload.phone.slice(0,4)+' '+payload.phone.slice(4))+'</b><br>如果發現電話填錯，請即刻 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持奶綠</a> 更正。';
+  msg.className='msg ok';msg.innerHTML='✅ 報名成功！《'+esc(script.name)+'》已收到，夠人組團我會 WhatsApp 你。<br>你提交嘅電話：<b>'+esc(payload.phone.slice(0,4)+' '+payload.phone.slice(4))+'</b><br>如果發現電話填錯，請即刻 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持奶綠</a> 或者 <a href="https://wa.me/85251104774" target="_blank" rel="noopener" style="color:inherit;font-weight:900">WhatsApp DM</a> 更正。';
  }catch(err){
-  msg.className='msg err';msg.innerHTML='⚠️ 提交唔到，資料未有送出，亦唔會留喺呢部機。麻煩 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持奶綠</a> 講聲你想玩《'+esc(script.name)+'》，唔好意思！'}
+  msg.className='msg err';msg.innerHTML='⚠️ 提交唔到，資料未有送出，亦唔會留喺呢部機。麻煩 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持奶綠</a> 或者 <a href="https://wa.me/85251104774" target="_blank" rel="noopener" style="color:inherit;font-weight:900">WhatsApp DM</a> 講聲你想玩《'+esc(script.name)+'》，唔好意思！'}
  submitting=false;$('go').disabled=false;$('go').textContent='提交報名';msg.scrollIntoView({behavior:'smooth'})};
 </script>
-<nav class="tabs"><a href="index.html?v=20261228h"><span class="ic">✨</span>發現</a><a href="want.html?v=20261228h"><span class="ic">🔖</span>想玩</a><a href="booking.html?v=20261228h" class="on"><span class="ic">📝</span>報名</a><a href="played.html?v=20261228h"><span class="ic">✓</span>玩過</a><a href="ranking.html?v=20261228h"><span class="ic">🏆</span>排行</a></nav></body></html>
+<nav class="tabs"><a href="index.html?v=20261228i"><span class="ic">✨</span>發現</a><a href="want.html?v=20261228i"><span class="ic">🔖</span>想玩</a><a href="booking.html?v=20261228i" class="on"><span class="ic">📝</span>報名</a><a href="played.html?v=20261228i"><span class="ic">✓</span>玩過</a><a href="ranking.html?v=20261228i"><span class="ic">🏆</span>排行</a></nav></body></html>

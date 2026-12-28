@@ -7,7 +7,7 @@ header{position:relative;overflow:hidden;padding:24px 20px 28px}
 .rel{position:relative}
 .back{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.35);color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;margin-bottom:16px;backdrop-filter:blur(8px)}
 .hero{display:flex;align-items:flex-end;gap:16px}
-.poster{width:128px;flex:none;border-radius:16px;box-shadow:0 20px 44px rgba(0,0,0,.55);outline:1px solid rgba(255,255,255,.25)}
+.poster{width:128px;flex:none;aspect-ratio:3/4;object-fit:contain;background:#10181c;border-radius:16px;box-shadow:0 20px 44px rgba(0,0,0,.55);outline:1px solid rgba(255,255,255,.25)}
 @media(min-width:640px){.poster{width:160px}h1{font-size:36px!important}}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;margin:0}
 h1{font-family:Georgia,'Songti TC',serif;font-size:27px;line-height:1.2;margin:6px 0 0}
@@ -35,8 +35,8 @@ section{margin-top:40px}h2{font-family:Georgia,'Songti TC',serif;font-size:22px;
 .fun{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
 .chars{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;padding:0;margin:16px 0 0}
 .char{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
-.char img{width:100%;aspect-ratio:640/906;object-fit:cover;display:block}
-.plate{position:relative;aspect-ratio:640/906;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px}
+.char img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#10181c;display:block;padding:0}
+.plate{position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px}
 .plate .pend{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.45);border-radius:6px;padding:2px 6px;font-size:10px;font-weight:700;color:rgba(255,255,255,.7)}
 .plate .ptag{font-size:11px;font-weight:700;letter-spacing:.3em}
 .plate .pname{font-family:Georgia,'Songti TC',serif;font-size:24px;font-weight:700;line-height:1.2}
@@ -56,7 +56,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(11,17,20,.92);ba
 nav.tabs a{flex:1;text-align:center;padding:10px 0 14px;color:rgba(255,255,255,.65);text-decoration:none;font-size:12px;font-weight:700}
 nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bottom:2px}
 .listcard{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:14px;margin-top:12px;color:#fff;text-decoration:none}
-.listcard img{width:64px;border-radius:12px;outline:1px solid rgba(255,255,255,.2)}
+.listcard img{flex:none;width:64px;aspect-ratio:3/4;object-fit:contain;background:#10181c;border-radius:12px;outline:1px solid rgba(255,255,255,.2)}
 .rank{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;margin-top:10px}
 .rank .no{font-family:Georgia,serif;font-size:20px;font-weight:700;color:#2dd4bf;width:30px;text-align:center;flex:none}
 .rank .rt{font-weight:800}.rank .rm{font-size:13px;color:rgba(255,255,255,.65)}

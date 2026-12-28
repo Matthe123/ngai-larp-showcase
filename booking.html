@@ -33,9 +33,9 @@ section{margin-top:40px}h2{font-family:Georgia,'Songti TC',serif;font-size:22px;
 .fungrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
 @media(min-width:640px){.fungrid{grid-template-columns:1fr 1fr}.chars{grid-template-columns:repeat(3,1fr)!important}}
 .fun{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
-.chars{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;padding:0;margin:16px 0 0}
+.chars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px;list-style:none;padding:0;margin:16px 0 0}
 .char{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
-.char img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#10181c;display:block;padding:0}
+.char img{width:100%!important;height:auto!important;max-width:100%;aspect-ratio:3/4!important;object-fit:contain!important;object-position:center;background:#10181c;display:block;padding:0}
 .plate{position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px}
 .plate .pend{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.45);border-radius:6px;padding:2px 6px;font-size:10px;font-weight:700;color:rgba(255,255,255,.7)}
 .plate .ptag{font-size:11px;font-weight:700;letter-spacing:.3em}
@@ -198,4 +198,4 @@ $('cfGo').onclick=async()=>{if(!pending||submitting)return;$('cf').classList.rem
   msg.className='msg err';msg.innerHTML='⚠️ 提交唔到，資料未有送出，亦唔會留喺呢部機。麻煩 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持 Ngai</a> 講聲你想玩《'+esc(script.name)+'》，唔好意思！'}
  submitting=false;$('go').disabled=false;$('go').textContent='提交報名';msg.scrollIntoView({behavior:'smooth'})};
 </script>
-<nav class="tabs"><a href="index.html"><span class="ic">✨</span>發現</a><a href="index.html#show"><span class="ic">👁</span>展示</a><a href="want.html"><span class="ic">🔖</span>想玩</a><a href="booking.html" class="on"><span class="ic">📝</span>報名</a><a href="played.html"><span class="ic">✓</span>玩過</a><a href="ranking.html"><span class="ic">🏆</span>排行</a></nav></body></html>
+<nav class="tabs"><a href="index.html?v=20261228b"><span class="ic">✨</span>發現</a><a href="index.html?v=20261228b#show"><span class="ic">👁</span>展示</a><a href="want.html?v=20261228b"><span class="ic">🔖</span>想玩</a><a href="booking.html?v=20261228b" class="on"><span class="ic">📝</span>報名</a><a href="played.html?v=20261228b"><span class="ic">✓</span>玩過</a><a href="ranking.html?v=20261228b"><span class="ic">🏆</span>排行</a></nav></body></html>

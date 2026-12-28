@@ -97,7 +97,7 @@ nav.tabs a.on{color:#2dd4bf}nav.tabs .ic{display:block;font-size:19px;margin-bot
 #cfGo{background:#2dd4bf;color:#06231f;border:0}#cfGo:disabled{opacity:.45;cursor:not-allowed}.checkline{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;line-height:1.5}.checkline input{width:20px;height:20px;flex:none;margin-top:1px}
 #cfBack{background:none;color:#fff;border:1px solid rgba(255,255,255,.3)}
 </style></head><body><div class="wrap"><main style="padding-top:32px">
-<p class="kicker" style="color:#2dd4bf">Larproom・主持 Ngai</p><h1 style="font-size:30px">📝 約本報名</h1>
+<p class="kicker" style="color:#2dd4bf">Larproom・主持奶綠</p><h1 style="font-size:30px">📝 約本報名</h1>
 <p style="color:rgba(255,255,255,.72);font-size:15px">填低資料，我會幫你組團。帶埋 friend 一齊嚟嘅會成組一齊安排，唔會拆散。</p>
 <form id="bk" novalidate>
 <div class="fld"><label>想玩邊本 <span class="req">*</span></label><div class="pick" id="scripts"></div></div>
@@ -193,9 +193,9 @@ $('cfGo').onclick=async()=>{if(!pending||submitting)return;$('cf').classList.rem
   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   let data=null;try{data=await r.json()}catch(e){}
   if(!r.ok||(data&&data.ok===false))throw new Error('http '+r.status);
-  msg.className='msg ok';msg.innerHTML='✅ 報名成功！《'+esc(script.name)+'》已收到，夠人組團我會 WhatsApp 你。<br>你提交嘅電話：<b>'+esc(payload.phone.slice(0,4)+' '+payload.phone.slice(4))+'</b><br>如果發現電話填錯，請即刻 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持 Ngai</a> 更正。';
+  msg.className='msg ok';msg.innerHTML='✅ 報名成功！《'+esc(script.name)+'》已收到，夠人組團我會 WhatsApp 你。<br>你提交嘅電話：<b>'+esc(payload.phone.slice(0,4)+' '+payload.phone.slice(4))+'</b><br>如果發現電話填錯，請即刻 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持奶綠</a> 更正。';
  }catch(err){
-  msg.className='msg err';msg.innerHTML='⚠️ 提交唔到，資料未有送出，亦唔會留喺呢部機。麻煩 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持 Ngai</a> 講聲你想玩《'+esc(script.name)+'》，唔好意思！'}
+  msg.className='msg err';msg.innerHTML='⚠️ 提交唔到，資料未有送出，亦唔會留喺呢部機。麻煩 <a href="https://www.instagram.com/ngai_matthew0.0" target="_blank" rel="noopener" style="color:inherit;font-weight:900">IG DM 主持奶綠</a> 講聲你想玩《'+esc(script.name)+'》，唔好意思！'}
  submitting=false;$('go').disabled=false;$('go').textContent='提交報名';msg.scrollIntoView({behavior:'smooth'})};
 </script>
-<nav class="tabs"><a href="index.html?v=20261228e"><span class="ic">✨</span>發現</a><a href="want.html?v=20261228e"><span class="ic">🔖</span>想玩</a><a href="booking.html?v=20261228e" class="on"><span class="ic">📝</span>報名</a><a href="played.html?v=20261228e"><span class="ic">✓</span>玩過</a><a href="ranking.html?v=20261228e"><span class="ic">🏆</span>排行</a></nav></body></html>
+<nav class="tabs"><a href="index.html?v=20261228f"><span class="ic">✨</span>發現</a><a href="want.html?v=20261228f"><span class="ic">🔖</span>想玩</a><a href="booking.html?v=20261228f" class="on"><span class="ic">📝</span>報名</a><a href="played.html?v=20261228f"><span class="ic">✓</span>玩過</a><a href="ranking.html?v=20261228f"><span class="ic">🏆</span>排行</a></nav></body></html>

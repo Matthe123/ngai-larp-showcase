@@ -29,14 +29,20 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(11,17,20,.92);ba
 nav.tabs a{flex:1;text-align:center;padding:10px 0 14px;color:rgba(255,255,255,.6);text-decoration:none;font-size:12px}
 nav.tabs a.on{color:#f0b429;font-weight:800}nav.tabs .ic{display:block;font-size:20px}
 </style></head><body><div class="wrap" id="app"></div>
-<nav class="tabs"><a href="index.html?v=20261231d"><span class="ic">✨</span>發現</a><a href="want.html?v=20261231d"><span class="ic">🔖</span>想玩</a><a href="booking.html?v=20261231d"><span class="ic">📝</span>報名</a><a href="played.html?v=20261231d"><span class="ic">✓</span>玩過</a><a href="ranking.html?v=20261231d" class="on"><span class="ic">🏆</span>排行</a></nav>
-<script src="ranking-data-1.js?v=20261231d"></script><script src="ranking-data-2.js?v=20261231d"></script><script src="ranking-data-3.js?v=20261231d"></script>
+<nav class="tabs"><a href="index.html?v=20261231e"><span class="ic">✨</span>發現</a><a href="want.html?v=20261231e"><span class="ic">🔖</span>想玩</a><a href="booking.html?v=20261231e"><span class="ic">📝</span>報名</a><a href="played.html?v=20261231e"><span class="ic">✓</span>玩過</a><a href="ranking.html?v=20261231e" class="on"><span class="ic">🏆</span>排行</a></nav>
+
+<script src="ranking-index.js?v=20261231e"></script>
+<script>
+var _id=parseInt(new URLSearchParams(location.search).get('id'),10);
+var _chunk=Math.floor((_id||0)/35)+1;
+document.write('<script src="ranking-data-'+_chunk+'.js?v=20261231e"><\/script>');
+</script>
 <script>
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var id=parseInt(new URLSearchParams(location.search).get('id'),10);
 var m=(window.RANKING_SCRIPTS||[]).find(function(x){return x.i===id});
 var app=document.getElementById('app');
-if(!m){app.innerHTML='<main style="padding:40px 20px"><h1>找不到此劇本</h1><p><a style="color:#f0b429" href="ranking.html?v=20261231d">返回排行</a></p></main>';}
+if(!m){app.innerHTML='<main style="padding:40px 20px"><h1>找不到此劇本</h1><p><a style="color:#f0b429" href="ranking.html?v=20261231e">返回排行</a></p></main>';}
 else{
 document.title='《'+m.t+'》｜Larproom 劇本資料';
 var rank=(m.cats&&m.cats.length)?(m.cats[0][0]+'第'+m.cats[0][1]):'—';
@@ -50,10 +56,10 @@ if(m.crosscast)meta.push(esc(m.crosscast));
 var intro=m.intro||m.s||'';
 app.innerHTML=
 '<header>'+(m.cover?'<img class="bg" src="'+m.cover+'">':'')+'<div class="rel">'+
-'<a class="back" href="ranking.html?v=20261231d">‹ 返回排行</a>'+
+'<a class="back" href="ranking.html?v=20261231e">‹ 返回排行</a>'+
 '<div class="hero">'+(m.cover?'<img class="poster" src="'+m.cover+'" alt="《'+esc(m.t)+'》封面">':'<div class="poster ph">《'+esc(m.t)+'》</div>')+
 '<div><p class="kicker">劇本資料・'+esc(release)+'</p><h1>《'+esc(m.t)+'》</h1>'+
-'<span class="score">★ '+esc(m.r)+' 千島評分</span><span class="src">'+Number(m.c||0).toLocaleString()+' 人評分・資料來源：千島</span>'+
+ (m.r?'<span class="score">★ '+esc(m.r)+' 千島評分</span><span class="src">'+Number(m.c||0).toLocaleString()+' 人評分・資料來源：千島</span>':'<span class="score">暫無評分</span>')+
 '</div></div>'+
 '<dl class="stats"><div class="stat"><dt>人數</dt><dd>'+esc(m.p||'—')+'</dd></div><div class="stat"><dt>時長</dt><dd>'+esc(m.d||'—')+'</dd></div><div class="stat"><dt>發售</dt><dd>'+esc(release)+'</dd></div><div class="stat"><dt>排行</dt><dd>'+esc(rank)+'</dd></div></dl>'+
 '<ul class="genres">'+genres.map(function(g){return '<li>'+esc(g.trim())+'</li>'}).join('')+'</ul>'+

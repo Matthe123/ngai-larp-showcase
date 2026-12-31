@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>劇本資料｜Larproom</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b1114;color:#fff;font-family:-apple-system,'PingFang HK','Microsoft JhengHei',sans-serif}
+.wrap{max-width:672px;margin:0 auto;padding-bottom:110px}
+header{position:relative;overflow:hidden;padding:24px 20px 28px;background:linear-gradient(180deg,#1c1410,#0b1114 420px)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:.45;filter:blur(24px) saturate(1.5);transform:scale(1.1)}
+.rel{position:relative}.back{display:inline-flex;background:rgba(0,0,0,.35);color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;margin-bottom:16px}
+.hero{display:flex;align-items:flex-end;gap:16px}.poster{width:128px;flex:none;aspect-ratio:3/4;object-fit:contain;background:#10181c;border-radius:16px;box-shadow:0 20px 44px rgba(0,0,0,.55);outline:1px solid rgba(255,255,255,.25)}
+.poster.ph{display:flex;align-items:center;justify-content:center;font-family:Georgia,'Songti TC',serif;font-size:20px;text-align:center;padding:12px;color:rgba(255,255,255,.75)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.22em;margin:0;color:#f0b429}
+h1{font-family:Georgia,'Songti TC',serif;font-size:30px;line-height:1.2;margin:6px 0 0}
+.tagline{margin:6px 0 0;font-size:15px;line-height:1.45;color:rgba(255,255,255,.85)}
+.score{display:inline-flex;gap:6px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800;margin-top:12px;background:rgba(240,180,41,.16);color:#fbbf24}
+.src{display:block;font-size:12px;color:rgba(255,255,255,.6);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0 0;text-align:center}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px 4px}
+.stat dt{font-size:11px;font-weight:700;color:rgba(255,255,255,.6);margin:0}.stat dd{margin:2px 0 0;font-size:15px;font-weight:800}
+.genres{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0 0}
+.genres li{border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.2)}
+main{padding:0 20px}section{margin-top:40px}h2{font-family:Georgia,'Songti TC',serif;font-size:22px;margin:0}
+.intro p{margin:16px 0 0;font-size:16px;line-height:1.85;color:rgba(255,255,255,.92);white-space:pre-line}
+.meta{font-size:14px;color:rgba(255,255,255,.65);margin-top:14px;line-height:1.8}
+.chars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:16px 0 0}
+.char{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
+.char img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#10181c;display:block}
+.char .body{padding:12px}.char .name{font-size:15px;font-weight:800}.char .desc{font-size:13px;line-height:1.65;color:rgba(255,255,255,.72);margin-top:4px}
+footer{margin-top:48px;border-top:1px solid rgba(255,255,255,.1);padding:28px 0 40px;text-align:center}
+footer p{font-size:14px;color:rgba(255,255,255,.68)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(11,17,20,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1);display:flex}
+nav.tabs a{flex:1;text-align:center;padding:10px 0 14px;color:rgba(255,255,255,.6);text-decoration:none;font-size:12px}
+nav.tabs a.on{color:#f0b429;font-weight:800}nav.tabs .ic{display:block;font-size:20px}
+</style></head><body><div class="wrap" id="app"></div>
+<nav class="tabs"><a href="index.html?v=20261231b"><span class="ic">✨</span>發現</a><a href="want.html?v=20261231b"><span class="ic">🔖</span>想玩</a><a href="booking.html?v=20261231b"><span class="ic">📝</span>報名</a><a href="played.html?v=20261231b"><span class="ic">✓</span>玩過</a><a href="ranking.html?v=20261231b" class="on"><span class="ic">🏆</span>排行</a></nav>
+<script src="ranking-data.js?v=20261231b"></script>
+<script>
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var id=parseInt(new URLSearchParams(location.search).get('id'),10);
+var m=(window.RANKING_SCRIPTS||[]).find(function(x){return x.i===id});
+var app=document.getElementById('app');
+if(!m){app.innerHTML='<main style="padding:40px 20px"><h1>找不到此劇本</h1><p><a style="color:#f0b429" href="ranking.html?v=20261231b">返回排行</a></p></main>';}
+else{
+document.title='《'+m.t+'》｜Larproom 劇本資料';
+var rank=(m.cats&&m.cats.length)?(m.cats[0][0]+'第'+m.cats[0][1]):'—';
+var release=m.release||((m.cats||[]).some(function(c){return c[0]==='盒裝'})?'盒裝':((m.cats||[]).some(function(c){return c[0]==='城限'})?'城限':'—'));
+var genres=String(m.g||'').split(/[,，、]/).filter(Boolean);
+var meta=[];
+if(m.author)meta.push('作者：'+esc(m.author));
+if(m.publisher)meta.push('發行：'+esc(m.publisher));
+if(m.difficulty)meta.push('難度：'+esc(m.difficulty));
+if(m.crosscast)meta.push(esc(m.crosscast));
+var intro=m.intro||m.s||'';
+app.innerHTML=
+'<header>'+(m.cover?'<img class="bg" src="'+m.cover+'">':'')+'<div class="rel">'+
+'<a class="back" href="ranking.html?v=20261231b">‹ 返回排行</a>'+
+'<div class="hero">'+(m.cover?'<img class="poster" src="'+m.cover+'" alt="《'+esc(m.t)+'》封面">':'<div class="poster ph">《'+esc(m.t)+'》</div>')+
+'<div><p class="kicker">劇本資料・'+esc(release)+'</p><h1>《'+esc(m.t)+'》</h1>'+
+'<span class="score">★ '+esc(m.r)+' 千島評分</span><span class="src">'+Number(m.c||0).toLocaleString()+' 人評分・資料來源：千島</span>'+
+'</div></div>'+
+'<dl class="stats"><div class="stat"><dt>人數</dt><dd>'+esc(m.p||'—')+'</dd></div><div class="stat"><dt>時長</dt><dd>'+esc(m.d||'—')+'</dd></div><div class="stat"><dt>發售</dt><dd>'+esc(release)+'</dd></div><div class="stat"><dt>排行</dt><dd>'+esc(rank)+'</dd></div></dl>'+
+'<ul class="genres">'+genres.map(function(g){return '<li>'+esc(g.trim())+'</li>'}).join('')+'</ul>'+
+'</div></header><main>'+
+'<section class="intro"><h2>劇本簡介</h2><p>'+esc(intro)+'</p>'+(meta.length?'<p class="meta">'+meta.join('｜')+'</p>':'')+'</section>'+
+(m.chars&&m.chars.length?'<section><h2>角色劇本封面</h2><ul class="chars">'+m.chars.map(function(ch){return '<li class="char"><img src="'+ch.img+'" alt="'+esc(ch.name)+'角色封面"><div class="body"><span class="name">'+esc(ch.name)+'</span>'+(ch.desc?'<div class="desc">'+esc(ch.desc)+'</div>':'')+'</div></li>'}).join('')+'</ul></section>':'')+
+'<footer><p>本頁為劇本資料整理，主持奶綠未有主持此本，不設報名。</p><p style="font-size:12px;color:rgba(255,255,255,.45)">Larproom・劇本資料庫</p></footer>'+
+'</main>';
+}
+</script>
+<script>(function(){try{var p=location.pathname.replace(/^\/larproom/,'')||'/';if(p==='/index.html')p='/';var b=JSON.stringify({page:p,referrer:document.referrer||''});if(navigator.sendBeacon){navigator.sendBeacon('https://ngai-larp-booking.ngai-larp.workers.dev/api/track',new Blob([b],{type:'application/json'}));}else{fetch('https://ngai-larp-booking.ngai-larp.workers.dev/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true}).catch(function(){});}}catch(e){}})();</script></body></html>
